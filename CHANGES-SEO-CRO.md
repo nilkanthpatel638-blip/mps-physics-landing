@@ -39,7 +39,7 @@
 
 ## Left for you
 1. **Own domain:** replace `https://mps-physics-landing.vercel.app` in `index.html`, `robots.txt` and `sitemap.xml`.
-2. **GA4 ID**, as above.
+2. ~~GA4 ID~~ Done: G-DJ1BWHRB5N is live.
 3. **Google Business Profile URL:** add it to the `sameAs` list in the JSON-LD.
 4. **Result posters:** the GUJCET and Board posters (`scorer-9`, `scorer-10`) say "2026-27" inside the image. Re-export them with the year the exam was actually held.
 5. **Address on posters:** the posters say "Ghatlodia" and use `mpphy284@gmail.com`, but the website says "Thaltej" and uses `mpinstitute1111@gmail.com`. Pick one address and one email and use them everywhere (site, Google Business Profile, posters, directories).
