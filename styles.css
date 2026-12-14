@@ -2213,7 +2213,7 @@ button {
 }
 
 .scorers-track-rtl {
-  animation: slideMarqueeLeft 60s linear infinite;
+  animation: slideMarqueeLeft 45s linear infinite;
 }
 
 .scorers-track-ltr {
@@ -2221,7 +2221,7 @@ button {
 }
 
 .scorer-item {
-  width: 245px;
+  width: 390px;
   flex-shrink: 0;
   border-radius: 12px;
   overflow: hidden;
