@@ -488,7 +488,7 @@ document.addEventListener('click', (e) => {
       desc: 'Renovating raw concrete rooms at FF-101, 102 Shanti Mall into calm, distraction-free Science classrooms.',
     },
     {
-      src: 'assets/journey/015.jpeg',
+      src: 'assets/journey/smart-screen-class.jpeg',
       badge: 'STAGE 04 · SMART SCREEN ERA',
       title: 'Visual Interactive Teaching',
       desc: 'Adding large Smart Screen visual simulations so wave optics, circuits, and mechanics became intuitive immediately.',
