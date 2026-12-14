@@ -2213,7 +2213,7 @@ button {
 }
 
 .scorers-track-rtl {
-  animation: slideMarqueeLeft 42s linear infinite;
+  animation: slideMarqueeLeft 60s linear infinite;
 }
 
 .scorers-track-ltr {
