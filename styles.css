@@ -1750,7 +1750,7 @@ button {
 }
 
 .reviews-marquee-track {
-  animation: slideMarqueeLeft 44s linear infinite;
+  animation: slideMarqueeLeft 88s linear infinite;
 }
 
 .videos-marquee-track {
@@ -2923,4 +2923,27 @@ button {
 
 .hero-left > .cta-microcopy {
   margin: 0.15rem 0 1.1rem;
+}
+
+/* Footer location map */
+.footer-location {
+  margin-top: 0.9rem;
+  max-width: 460px;
+}
+
+.footer-map {
+  display: block;
+  width: 100%;
+  height: 180px;
+  border: 0;
+  border-radius: 12px;
+}
+
+.footer-directions {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
 }
