@@ -482,7 +482,7 @@ document.addEventListener('click', (e) => {
       desc: 'Students began bringing classmates, turning quiet practice sessions into focused small-group test cohorts.',
     },
     {
-      src: 'assets/journey/012.jpeg',
+      src: 'assets/journey/shanti-mall-renovation.jpeg',
       badge: 'STAGE 03 · BUILDING CAMPUS',
       title: 'Bare Brick Walls at Shanti Mall',
       desc: 'Renovating raw concrete rooms at FF-101, 102 Shanti Mall into calm, distraction-free Science classrooms.',
