@@ -696,3 +696,12 @@ document.addEventListener('click', (e) => {
     }
   });
 })();
+
+/* Expand / collapse long Google reviews */
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.review-more-btn');
+  if (!btn) return;
+  const card = btn.closest('.review-slide-card');
+  const open = card.classList.toggle('is-expanded');
+  btn.textContent = open ? 'Show less' : 'Read full review';
+});

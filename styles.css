@@ -2947,3 +2947,29 @@ button {
   color: inherit;
   text-decoration: underline;
 }
+
+/* Long Google reviews: clamp, expandable */
+.review-quote--long {
+  display: -webkit-box;
+  -webkit-line-clamp: 7;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.review-slide-card.is-expanded .review-quote--long {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.review-more-btn {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--dark);
+  text-decoration: underline;
+  cursor: pointer;
+}
