@@ -2973,3 +2973,14 @@ button {
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* Stage 05: tall collage photo, shown whole */
+.story-ground-frame:has(.story-polaroid-tall) {
+  max-width: 420px;
+}
+
+.story-polaroid-tall img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+}
