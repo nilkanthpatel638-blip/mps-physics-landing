@@ -2984,3 +2984,14 @@ button {
   height: auto;
   object-fit: contain;
 }
+
+/* Footer phone numbers never split across lines; role shown under the name */
+.footer-phone {
+  white-space: nowrap;
+}
+
+.footer-contact-role {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
