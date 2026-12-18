@@ -2995,3 +2995,8 @@ button {
   font-size: 0.76rem;
   color: var(--text-muted);
 }
+
+/* Popup success: space between the WhatsApp confirm button and Done */
+.lead-success-box .success-actions + .form-submit-btn {
+  margin-top: 0.6rem;
+}

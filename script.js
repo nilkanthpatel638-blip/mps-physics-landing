@@ -247,11 +247,14 @@ document.addEventListener('click', (e) => {
   const heroBookForm = document.getElementById('heroBookForm');
   const heroBookSuccess = document.getElementById('heroBookSuccess');
   const heroBookSummary = document.getElementById('heroBookSummary');
+  const heroBookTitle = document.getElementById('heroBookTitle');
   const heroWhatsappConfirmBtn = document.getElementById('heroWhatsappConfirmBtn');
   const heroBookAnotherBtn = document.getElementById('heroBookAnotherBtn');
   const modalBookForm = document.getElementById('modalBookForm');
   const modalBookSuccess = document.getElementById('modalBookSuccess');
   const modalBookSummary = document.getElementById('modalBookSummary');
+  const modalBookTitle = document.getElementById('modalBookTitle');
+  const modalWhatsappConfirmBtn = document.getElementById('modalWhatsappConfirmBtn');
 
   function openCallModal(prefillBoard = '') {
     if (!callModal) return;
@@ -353,6 +356,10 @@ document.addEventListener('click', (e) => {
     return apiResult;
   }
 
+  // Class desk WhatsApp number that receives booking confirmations.
+  const WHATSAPP_NUMBER = '916354035607';
+  const CLASS_DESK_DISPLAY = '+91 63540 35607';
+
   function formatWhatsappConfirmUrl(entry) {
     const text = encodeURIComponent(
       `Hi, I just booked a 5-min Physics counseling call at MP's Institute of Physics.\n` +
@@ -361,10 +368,10 @@ document.addEventListener('click', (e) => {
         `Class & Board: ${entry.board}\n` +
         `Preferred Slot: ${entry.slot}`
     );
-    return `https://wa.me/916354035607?text=${text}`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
   }
 
-  function bindBookingForm({ form, successEl, summaryEl, source, whatsappBtnEl }) {
+  function bindBookingForm({ form, successEl, summaryEl, titleEl, source, whatsappBtnEl }) {
     if (!form) return;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -387,16 +394,31 @@ document.addEventListener('click', (e) => {
         submitBtn.textContent = 'Booking...';
       }
 
-      await saveLead(entry, source);
-      trackEvent('generate_lead', { form_location: source, board: entry.board, slot: entry.slot });
+      const apiResult = await saveLead(entry, source);
+      // Only tell the parent the slot is booked when the request really reached the leads sheet.
+      const saved = !!(apiResult && apiResult.sheet && apiResult.sheet.ok);
+      trackEvent(saved ? 'generate_lead' : 'lead_save_failed', {
+        form_location: source,
+        board: entry.board,
+        slot: entry.slot,
+      });
 
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = originalBtnText;
       }
 
-      if (summaryEl) {
-        summaryEl.textContent = `Thank you, ${entry.name}! Our team will call +91 ${entry.phone} during ${entry.slot} for your 5-minute ${entry.board} discovery call.`;
+      if (titleEl && !titleEl.dataset.savedText) titleEl.dataset.savedText = titleEl.textContent;
+      if (saved) {
+        if (titleEl) titleEl.textContent = titleEl.dataset.savedText;
+        if (summaryEl) {
+          summaryEl.textContent = `Thank you, ${entry.name}! Our team will call +91 ${entry.phone} during ${entry.slot} for your 5-minute ${entry.board} discovery call.`;
+        }
+      } else {
+        if (titleEl) titleEl.textContent = 'Almost done: one more tap';
+        if (summaryEl) {
+          summaryEl.textContent = `Sorry ${entry.name}, we couldn't save your request just now. Please tap "Confirm Slot on WhatsApp" below to send your details, or call the class desk on ${CLASS_DESK_DISPLAY}.`;
+        }
       }
       if (whatsappBtnEl) {
         whatsappBtnEl.href = formatWhatsappConfirmUrl(entry);
@@ -410,6 +432,7 @@ document.addEventListener('click', (e) => {
     form: heroBookForm,
     successEl: heroBookSuccess,
     summaryEl: heroBookSummary,
+    titleEl: heroBookTitle,
     source: 'Hero Form',
     whatsappBtnEl: heroWhatsappConfirmBtn,
   });
@@ -426,8 +449,9 @@ document.addEventListener('click', (e) => {
     form: modalBookForm,
     successEl: modalBookSuccess,
     summaryEl: modalBookSummary,
+    titleEl: modalBookTitle,
     source: 'Popup Modal',
-    whatsappBtnEl: null,
+    whatsappBtnEl: modalWhatsappConfirmBtn,
   });
 
   /* ------------------------------------------------------------------------
